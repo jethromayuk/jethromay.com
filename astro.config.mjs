@@ -6,13 +6,40 @@ import tailwindcss from '@tailwindcss/vite'
 import rehypePrism from '@mapbox/rehype-prism'
 import remarkGfm from 'remark-gfm'
 import cloudflare from '@astrojs/cloudflare'
+import { readdirSync, readFileSync } from 'node:fs'
 
 const SITE = process.env.PUBLIC_SITE_URL || 'https://jethromay.com'
+
+// Last-modified dates for the sitemap, read from each article's frontmatter
+// (`updated`, else `date`). Pages that list articles take the newest of them.
+// Other pages get no date: an invented one is worse than none.
+const ARTICLES_DIR = './src/content/articles'
+const articleDates = Object.fromEntries(
+  readdirSync(ARTICLES_DIR)
+    .filter((file) => file.endsWith('.mdx'))
+    .map((file) => {
+      const source = readFileSync(`${ARTICLES_DIR}/${file}`, 'utf8')
+      /** @param {string} name */
+      const field = (name) =>
+        source.match(new RegExp(`^${name}:\\s*['"]?([\\d-]+)`, 'm'))?.[1]
+      return [file.replace(/\.mdx$/, ''), field('updated') || field('date')]
+    }),
+)
+const newestArticleDate = Object.values(articleDates).sort().at(-1)
+
+/** @param {string} url */
+const lastmodFor = (url) => {
+  const path = new URL(url).pathname.replace(/\/$/, '')
+  if (path === '' || path === '/articles') return newestArticleDate
+  return articleDates[path.replace('/articles/', '')]
+}
 
 export default defineConfig({
   site: SITE,
   output: 'static',
-  trailingSlash: 'ignore',
+  // Must match `html_handling` in wrangler.jsonc, which serves /about and
+  // redirects /about/ to it. The sitemap takes its URL form from this.
+  trailingSlash: 'never',
   // 'compile' optimises images with Sharp at build time. The adapter default
   // ('cloudflare-binding') would defer every transform to a runtime Images
   // binding this Worker does not have.
@@ -24,6 +51,10 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) => !page.includes('/rss.xml') && !page.includes('/llms.txt'),
+      serialize: (item) => {
+        const lastmod = lastmodFor(item.url)
+        return lastmod ? { ...item, lastmod } : item
+      },
     }),
   ],
   // One small stylesheet for the whole site: inlining it saves the only
