@@ -3,6 +3,7 @@ const links = [
   { label: 'GitHub', href: 'https://github.com/jethromayuk/' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jethromay/' },
   { label: 'Bluesky', href: 'https://bsky.app/profile/jethromay.bsky.social' },
+  { label: 'RSS', href: '/rss.xml' },
 ]
 ---
 
@@ -13,8 +14,8 @@ const links = [
         <li>
           <a
             href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={link.href.startsWith('/') ? undefined : '_blank'}
+            rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}
             class="panel-link inline-block px-0.5 py-3 lg:py-2"
           >
             {link.label}
