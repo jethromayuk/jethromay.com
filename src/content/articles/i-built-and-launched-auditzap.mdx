@@ -4,9 +4,9 @@ date: '2026-04-07'
 title: I Built and Launched AuditZap
 description: I built an AI-powered website audit tool as a solo side project and launched it on Product Hunt. Here's what I built, why, and what I learned.
 hook: |
-  I launched AuditZap today - a website audit tool that tells you what's wrong with your site and how to fix it, specific to your CMS.
+  I launched AuditZap today. It's a website audit tool that tells you what's wrong with your site and how to fix it on your CMS.
 
-  Built it solo over 3 months, from first commit to Product Hunt launch. Here's the honest version of how it went.
+  I built it solo over 3 months, from first commit to Product Hunt launch. Here's how it went.
 tags:
   - webdev
   - AI
@@ -15,43 +15,43 @@ tags:
 
 import AuditWidget from '@/components/AuditWidget.astro'
 
-I launched [AuditZap](https://auditzap.io) today. It's a website audit tool that runs 40 checks across SEO, performance, and site health, and uses AI to generate fix instructions specific to your CMS. WordPress, Shopify, Webflow, whatever you're running.
+I launched [AuditZap](https://auditzap.io) today. It's a website audit tool that runs 40 checks across SEO, performance, and site health, and uses AI to generate fix instructions specific to your CMS, whether that's WordPress, Shopify, Webflow or something else.
 
-The idea came from client work. Every audit tool I used did the same thing: here are your 47 issues. Good luck. The gap was always the next step - which issues actually matter, and what do I do about them? That's what AuditZap tries to solve.
+The idea came from client work. Every audit tool I used handed me a list of 47 issues and left it there. What I wanted to know next was which of those issues matter and what to do about them, and that's what AuditZap tries to answer.
 
 ## How it works
 
-You enter a URL. The app crawls your site (up to 100 pages on Pro), runs the checks, and batches every failed result into a single Claude API call. One prompt, one response, all the fix instructions. That single-call approach keeps the AI cost to about $0.03 per audit.
+You enter a URL. The app crawls your site (up to 100 pages on Pro), runs the checks, and batches every failed result into a single Claude API call, so all the fix instructions come back in one response. That keeps the AI cost to about $0.03 per audit.
 
-The checks themselves are pure functions - no side effects, no database calls. Take crawl data in, return a structured result. That made testing straightforward: the suite is roughly 2,975 tests and runs with no Docker, no database, no Redis.
+The checks are pure functions with no side effects and no database calls. They take crawl data in and return a structured result. That made testing straightforward: the suite is roughly 2,975 tests and runs without Docker, a database or Redis.
 
-That entry-a-URL step is also the whole of the embeddable widget, which is what you're looking at here:
+Entering a URL is also all the embeddable widget does. This is it:
 
 <AuditWidget class="my-8" />
 
-If you'd rather run one check than a whole audit, the same crawler powers the free [broken link checker](https://auditzap.io/tools/broken-link-checker), which needs no signup at all.
+If you'd rather run one check than a whole audit, the same crawler powers the free [broken link checker](https://auditzap.io/tools/broken-link-checker), which needs no signup.
 
 ## The stack
 
-Next.js 16, TypeScript strict, Drizzle + Postgres, BullMQ + Redis, Puppeteer for crawling, Claude for AI, Lemon Squeezy for payments. Self-hosted on a single Hetzner box at roughly $20/month, running both production and staging.
+Next.js 16, TypeScript strict, Drizzle + Postgres, BullMQ + Redis, Puppeteer for crawling, Claude for AI, Lemon Squeezy for payments. It's self-hosted on a single Hetzner box at roughly $20/month, which runs both production and staging.
 
-I considered Vercel but the combination of Puppeteer (needs a real browser), BullMQ (needs persistent Redis), and background workers made self-hosting the better fit. GitHub Actions handles auto-deploys on push.
+I considered Vercel, but Puppeteer needs a real browser, BullMQ needs persistent Redis, and there are background workers to run, so self-hosting was the better fit. GitHub Actions deploys automatically on push.
 
 ## Free tools
 
-I built 20 [free tool pages](https://auditzap.io/tools), among them [broken link checker](https://auditzap.io/tools/broken-link-checker), [meta descriptions](https://auditzap.io/tools/meta-description-checker), [Core Web Vitals](https://auditzap.io/tools/core-web-vitals-checker), [alt text](https://auditzap.io/tools/alt-text-checker), [Open Graph](https://auditzap.io/tools/open-graph-checker), [structured data](https://auditzap.io/tools/structured-data-checker), [HTTPS & mixed content](https://auditzap.io/tools/https-checker), [redirect chains](https://auditzap.io/tools/redirect-chain-checker), and [image optimisation](https://auditzap.io/tools/image-optimisation-checker). No signup, no database writes, results in a couple of seconds. Each one targets a long-tail SEO query. Free marketing that also gives people a reason to come back.
+I built 20 [free tool pages](https://auditzap.io/tools), among them [broken link checker](https://auditzap.io/tools/broken-link-checker), [meta descriptions](https://auditzap.io/tools/meta-description-checker), [Core Web Vitals](https://auditzap.io/tools/core-web-vitals-checker), [alt text](https://auditzap.io/tools/alt-text-checker), [Open Graph](https://auditzap.io/tools/open-graph-checker), [structured data](https://auditzap.io/tools/structured-data-checker), [HTTPS & mixed content](https://auditzap.io/tools/https-checker), [redirect chains](https://auditzap.io/tools/redirect-chain-checker), and [image optimisation](https://auditzap.io/tools/image-optimisation-checker). They need no signup, write nothing to a database, and return results in a couple of seconds. Each one targets a long-tail SEO query, so they work as free marketing and give people a reason to come back.
 
 ## What I'd do differently
 
-**Ship earlier.** I spent time on things that didn't need to be perfect for launch - PDF report styling, email template polish, edge cases that affect 1% of audits. The checks and the AI instructions are the product. Everything else is secondary.
+I'd ship earlier. I spent time on things that didn't need to be perfect for launch: PDF report styling, email template polish, and edge cases that affect 1% of audits. The checks and the AI instructions are the product, and everything else is secondary.
 
-**Set up monitoring from day one.** I added Sentry late and spent a morning retrofitting it into the worker, the crons, the API routes. If I'd done it from the start it would have taken a fraction of the time.
+I'd set up monitoring from day one. I added Sentry late and spent a morning retrofitting it into the worker, the crons and the API routes. Doing it from the start would have taken a fraction of the time.
 
-**Don't underestimate auth.** Better Auth is good, but email verification, OAuth, two-factor, password reset, session management - it's a lot of surface area. Every auth feature touches multiple pages and multiple API routes. Budget more time for it than you think.
+I'd budget more time for auth. Better Auth is good, but email verification, OAuth, two-factor, password reset and session management add up to a lot of surface area, and every auth feature touches multiple pages and multiple API routes.
 
 ## What's next
 
-Per-page affected URLs in audit results, so you can see exactly which pages have which issues. Password change in settings. And whatever people ask for - the whole point of launching is to find out what matters to users that I haven't thought of.
+Next is per-page affected URLs in audit results, so you can see exactly which pages have which issues, and password change in settings. After that it's whatever people ask for. I launched to find out what matters to users that I haven't thought of.
 
 If you want to try it, the free tools work without signing up: [auditzap.io/tools](https://auditzap.io/tools).
 
