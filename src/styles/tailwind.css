@@ -121,8 +121,11 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
+  .ink-link {
+    transition: text-decoration-color 0.15s ease;
+  }
   .ink-link:hover {
-    background: var(--color-mark);
+    text-decoration-color: var(--color-ink);
   }
 }
 
