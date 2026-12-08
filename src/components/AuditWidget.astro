@@ -6,18 +6,12 @@
 // widget's own scripts (including Cloudflare Turnstile) stay inside the frame.
 // Keep it that way - no client: directive, no wrapper script.
 //
-// The widget renders in its own light theme, so the frame sits on an explicit
-// white surface to separate it from the page background.
 interface Props {
   class?: string
   // Pass false for either when the caller supplies its own framing copy.
   heading?: string | false
   headingLevel?: 'h2' | 'h3'
   description?: string | false
-  // 'panel' draws its own bordered card. 'bare' drops the border and padding
-  // for callers that already sit inside one, and still assumes a 1rem gutter
-  // at mobile so the frame's bleed lines up with the parent's padding.
-  variant?: 'panel' | 'bare'
 }
 
 const WIDGET_SRC =
@@ -28,25 +22,18 @@ const {
   heading = 'Try it: run a free audit',
   headingLevel: Heading = 'h3',
   description = 'This is the live AuditZap widget, the same embed anyone can add to their own site. Enter a URL and the report lands in your inbox.',
-  variant = 'panel',
 } = Astro.props as Props
 
-const shell =
-  variant === 'panel' ? 'border-2 border-ink bg-white p-4 sm:p-6' : ''
+// The embed's own page is transparent and its form is a white card, so the
+// frame draws no edge or fill of its own: the card sits straight on the page
+// and the spare height below it is invisible.
 
-// In a panel the frame is centred in a much wider box. In a column it sits
-// under its own heading, so it aligns left instead.
-const frameAlign = variant === 'panel' ? 'sm:mx-auto' : 'sm:mx-0'
-
-// Bare frames sit straight on the page, so they draw their own edge.
-const frameBorder = variant === 'bare' ? 'sm:border-2 sm:border-ink' : ''
-
-// With no heading or description above it, the frame is the first thing in the
-// box and carries no top margin.
+// With no heading or description above it, the frame is the first thing here
+// and carries no top margin.
 const frameSpacing = heading || description ? 'mt-6' : ''
 ---
 
-<div class={`not-prose ${shell} ${extra}`}>
+<div class={`not-prose ${extra}`}>
   {
     heading && (
       <Heading class="text-ink font-sans text-lg font-bold">{heading}</Heading>
@@ -60,19 +47,23 @@ const frameSpacing = heading || description ? 'mt-6' : ''
   {
     /*
     The widget's Cloudflare Turnstile box will not render below 300px, so the
-    frame keeps that floor, bleeds into the panel padding on small screens to
-    win back the width, and scrolls rather than clipping if it still runs out.
+    frame keeps that floor, bleeds into the page padding on the narrowest phones
+    to win back the width, and scrolls rather than clipping if it still runs out.
+
+    The frame is taller than the form's normal ~500px because the form grows
+    by about 100px when its security check reports an error. A shorter frame
+    scrolls inside itself in that state, and the page has no script to resize it.
   */
   }
   <div
-    class={`${frameSpacing} -mx-4 max-w-[420px] overflow-x-auto bg-white ${frameBorder} ${frameAlign}`}
+    class={`${frameSpacing} max-w-[420px] overflow-x-auto max-[339px]:-mx-4`}
   >
     <iframe
       src={WIDGET_SRC}
       title="Free SEO audit"
       width="420"
-      height="560"
+      height="620"
       loading="lazy"
-      class="block h-[560px] w-full min-w-[300px] border-0"></iframe>
+      class="block h-[660px] w-full min-w-[300px] border-0 sm:h-[620px]"></iframe>
   </div>
 </div>

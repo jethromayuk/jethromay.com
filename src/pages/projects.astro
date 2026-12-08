@@ -13,7 +13,7 @@ interface Project {
   link: { href: string; label: string }
   launched?: { label: string; dateTime: string }
   tech: readonly string[]
-  // Renders the live AuditZap embed in the card's second column.
+  // Renders the live AuditZap embed under the project.
   widget?: boolean
   // Sits under the description and explains what that embed is.
   widgetNote?: string
@@ -128,7 +128,6 @@ const description =
                 </p>
               )}
               <AuditWidget
-                variant="bare"
                 heading={false}
                 description={false}
                 class="mt-2"
