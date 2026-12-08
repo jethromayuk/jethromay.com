@@ -82,10 +82,14 @@
     color: var(--color-amber);
     border-bottom: 2px solid var(--color-amber);
   }
+  .panel-link {
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
   .panel-link:hover {
-    background: var(--color-panel-ink);
-    color: var(--color-panel);
-    border-bottom-color: var(--color-panel-ink);
+    color: var(--color-amber);
+    border-bottom-color: var(--color-amber);
   }
 
   /* Article titles in lists: a marker highlight sweeps in on hover. */
