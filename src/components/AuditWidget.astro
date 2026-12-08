@@ -50,9 +50,10 @@ const frameSpacing = heading || description ? 'mt-6' : ''
     frame keeps that floor, bleeds into the page padding on the narrowest phones
     to win back the width, and scrolls rather than clipping if it still runs out.
 
-    The frame is taller than the form's normal ~500px because the form grows
-    by about 100px when its security check reports an error. A shorter frame
-    scrolls inside itself in that state, and the page has no script to resize it.
+    The frame fits the form's normal height (about 500px wide, 515px on phones)
+    so no empty space shows below it. The form grows if its security check
+    reports an error, and in that rare state the frame scrolls inside itself:
+    the page has no script to resize it.
   */
   }
   <div
@@ -62,8 +63,8 @@ const frameSpacing = heading || description ? 'mt-6' : ''
       src={WIDGET_SRC}
       title="Free SEO audit"
       width="420"
-      height="620"
+      height="504"
       loading="lazy"
-      class="block h-[660px] w-full min-w-[300px] border-0 sm:h-[620px]"></iframe>
+      class="block h-[520px] w-full min-w-[300px] border-0 sm:h-[504px]"></iframe>
   </div>
 </div>
