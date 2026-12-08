@@ -51,7 +51,7 @@ module.exports = {
           '--tw-prose-links': '#14211f',
           '--tw-prose-links-hover': '#14211f',
           '--tw-prose-underline': '#d9963f',
-          '--tw-prose-underline-hover': '#d9963f',
+          '--tw-prose-underline-hover': '#14211f',
           '--tw-prose-bold': '#14211f',
           '--tw-prose-counters': '#56625f',
           '--tw-prose-bullets': '#56625f',
