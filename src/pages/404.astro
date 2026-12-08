@@ -1,0 +1,42 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro'
+import PanelHeader from '@/components/PanelHeader.astro'
+import SectionLabel from '@/components/SectionLabel.astro'
+
+const title = 'Page not found - Jethro May'
+const description =
+  "This page doesn't exist. It may have moved, or the link may be wrong."
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Articles', href: '/articles' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Uses', href: '/uses' },
+]
+---
+
+<RootLayout title={title} description={description}>
+  <meta slot="head" name="robots" content="noindex" />
+  <PanelHeader
+    slot="panel"
+    eyebrow="404"
+    title="Page not found."
+    intro={description}
+  />
+
+  <section class="pt-4 lg:pt-0">
+    <SectionLabel class="mt-4 mb-2 lg:mt-0 lg:mb-3">Try one of these</SectionLabel>
+    <ul role="list" class="border-ink border-t-2">
+      {
+        links.map((link) => (
+          <li class="border-rule border-t py-3 first:border-t-0">
+            <a href={link.href} class="ink-link inline-block py-1 font-sans text-lg font-bold">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</RootLayout>

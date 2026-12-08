@@ -6,7 +6,11 @@
   "compatibility_flags": ["global_fetch_strictly_public"],
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Pages live at /about, not /about/. Canonical tags, internal links and
+    // the sitemap all use the no-slash form, so the slash form redirects to it.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
   },
   "observability": {
     "enabled": true
