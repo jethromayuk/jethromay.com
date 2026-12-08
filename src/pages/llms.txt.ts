@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
   const body = [
     '# Jethro May',
     '',
-    '> Partner and Head of Development at FINN Partners UK, based in London. I lead global development teams, build AI-first engineering workflows, and write about engineering leadership and the realities of running agency dev teams.',
+    '> Head of Development at FINN Partners, based in London. I lead global development teams, build AI-first engineering workflows, and write about engineering leadership and the realities of running agency dev teams.',
     '',
     'This is my personal site: a short professional profile, the side projects I ship, and occasional writing. It is not a company site and has no products for sale.',
     '',
