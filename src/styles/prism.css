@@ -44,9 +44,10 @@ pre[class*='language-'] {
   color: var(--color-teal-300);
 }
 
+/* zinc-400, not zinc-500: on the dark teal block zinc-500 is only 3:1. */
 .token.punctuation,
 .token.attr-equals {
-  color: var(--color-zinc-500);
+  color: var(--color-zinc-400);
 }
 
 .token.unit,

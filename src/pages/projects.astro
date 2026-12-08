@@ -63,9 +63,13 @@ const description =
 
   <div class="flex flex-col gap-10 lg:gap-14">
     {
-      projects.map((project) => (
+      projects.map((project, i) => (
         <section class="flex flex-col">
-          <SectionLabel class="mt-4 mb-2 lg:mt-0 lg:mb-3">Project</SectionLabel>
+          {i === 0 && (
+            <SectionLabel class="mt-4 mb-2 lg:mt-0 lg:mb-3">
+              Projects
+            </SectionLabel>
+          )}
           <article class="border-ink flex flex-col gap-4 border-y-2 py-6 lg:gap-[18px] lg:py-8">
             <div class="flex flex-col gap-1.5 lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-6">
               <h2 class="font-sans text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em] lg:text-[40px]">

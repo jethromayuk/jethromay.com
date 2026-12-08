@@ -100,6 +100,15 @@ const pageTitle = `${title} - Jethro May`
     aria-label="More articles"
     class="border-ink mt-12 grid max-w-[680px] grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4 border-t-2 pt-4 lg:pt-7"
   >
+    <a
+      href="/articles"
+      class="text-ink flex flex-col gap-1.5 py-3 no-underline"
+    >
+      <span class="label text-muted text-xs">Back to</span>
+      <span class="post-link self-start font-sans text-lg font-bold lg:text-xl"
+        >All articles</span
+      >
+    </a>
     {
       newer && (
         <a
@@ -126,14 +135,5 @@ const pageTitle = `${title} - Jethro May`
         </a>
       )
     }
-    <a
-      href="/articles"
-      class="text-ink flex flex-col gap-1.5 py-3 no-underline"
-    >
-      <span class="label text-muted text-xs">Back to</span>
-      <span class="post-link self-start font-sans text-lg font-bold lg:text-xl"
-        >All articles</span
-      >
-    </a>
   </nav>
 </RootLayout>
