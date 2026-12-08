@@ -15,7 +15,7 @@ bun run lint     # Run astro check (TypeScript + Astro diagnostics)
 
 Personal portfolio/blog built with **Astro 6** (static output), **TypeScript** (strict mode via `astro/tsconfigs/strict`), **Tailwind CSS 4** (via `@tailwindcss/vite`), and **MDX** for blog articles.
 
-The site ships zero JavaScript and has no UI framework installed. Every page uses a split layout: a teal side panel (logo and nav in its top row, then the page intro, then social links) beside the content. The panel is pinned only when the window is at least 700px tall (the `tall` variant in `tailwind.css`); in shorter windows it scrolls with the page. Below `lg` the panel becomes a compact top header and the social links move to a footer. The stylesheet is inlined into every page (`build.inlineStylesheets`), so a page is a single request.
+The site ships zero JavaScript and has no UI framework installed. Every page uses a split layout: a teal side panel (logo and nav in its top row, then the page intro, then social links) beside the content. The panel is pinned only when the window is at least 740px tall (the `tall` variant in `tailwind.css`); in shorter windows it scrolls with the page. Below `lg` the panel becomes a compact top header and the social links move to a footer. The stylesheet is inlined into every page (`build.inlineStylesheets`), so a page is a single request.
 
 **Key directories:**
 - `src/pages/` — Astro pages and routes. `articles/[...slug].astro` is the dynamic article route.

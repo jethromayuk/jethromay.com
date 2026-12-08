@@ -9,7 +9,7 @@
   needs a scrollbar of its own.
 */
 @custom-variant tall {
-  @media (min-width: 64rem) and (min-height: 700px) {
+  @media (min-width: 64rem) and (min-height: 740px) {
     @slot;
   }
 }
