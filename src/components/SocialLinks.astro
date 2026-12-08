@@ -1,0 +1,29 @@
+---
+const links = [
+  { label: 'GitHub', href: 'https://github.com/jethromayuk/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jethromay/' },
+  { label: 'Bluesky', href: 'https://bsky.app/profile/jethromay.bsky.social' },
+]
+---
+
+<div class="flex flex-col gap-3.5">
+  <ul class="label flex flex-wrap gap-x-5 text-xs lg:text-[13px]">
+    {
+      links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="panel-link inline-block px-0.5 py-3 lg:py-2"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="text-panel-muted font-sans text-[13px]">
+    &copy; {new Date().getFullYear()} Jethro May. All rights reserved.
+  </p>
+</div>

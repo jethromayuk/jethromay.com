@@ -1,15 +1,49 @@
-@import './prism.css' layer(base);
-@import 'tailwindcss';
+@import "./prism.css" layer(base);
+@import "tailwindcss";
 
 @config '../../tailwind.config.js';
+
+/*
+  The side panel only pins itself when the window is tall enough to show it
+  whole. In a shorter window it scrolls with the page instead, so it never
+  needs a scrollbar of its own.
+*/
+@custom-variant tall {
+  @media (min-width: 64rem) and (min-height: 740px) {
+    @slot;
+  }
+}
+
+/*
+  Palette and type for the split-panel design. Colours are plain hex so they
+  match the design file exactly; fonts are system stacks only (no webfonts).
+*/
+@theme {
+  --color-panel: #12403c;
+  --color-panel-ink: #ecf1ee;
+  --color-panel-muted: #9db8b2;
+  --color-paper: #f3f5f2;
+  --color-ink: #14211f;
+  --color-muted: #56625f;
+  --color-amber: #e3a857;
+  --color-amber-deep: #d9963f;
+  --color-mark: #f3d9a8;
+  --color-rule: #c9d3cf;
+  --color-num: #c9d3cf;
+
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-serif:
+    Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-mono:
+    ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
 */
 @layer base {
   *,
@@ -18,6 +52,73 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Ink on the light side, amber on teal: both clear 3:1 against their ground. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .bg-panel :focus-visible {
+    outline-color: var(--color-amber);
+  }
+}
+
+@layer components {
+  /* Small uppercase monospace labels: dates, section names, nav. */
+  .label {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Links inside the teal panel and footer. */
+  .panel-link {
+    color: var(--color-panel-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-panel-muted);
+  }
+  .panel-link[aria-current] {
+    color: var(--color-amber);
+    border-bottom: 2px solid var(--color-amber);
+  }
+  .panel-link:hover {
+    background: var(--color-panel-ink);
+    color: var(--color-panel);
+    border-bottom-color: var(--color-panel-ink);
+  }
+
+  /* Article titles in lists: a marker highlight sweeps in on hover. */
+  .post-link {
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-mark), var(--color-mark));
+    background-size: 0 40%;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+    transition: background-size 0.2s ease;
+  }
+  .post:hover .post-link,
+  .post-link:focus-visible {
+    background-size: 100% 40%;
+  }
+  .post-num {
+    color: var(--color-num);
+    transition: color 0.2s ease;
+  }
+  .post:hover .post-num {
+    color: var(--color-amber-deep);
+  }
+
+  /* Plain text links on the light side. */
+  .ink-link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-amber-deep);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .ink-link:hover {
+    background: var(--color-mark);
   }
 }
 

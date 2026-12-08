@@ -1,21 +1,25 @@
 ---
 import { getCollection } from 'astro:content'
 import RootLayout from '@/layouts/RootLayout.astro'
-import SimpleLayout from '@/components/SimpleLayout.astro'
-import Card from '@/components/Card.astro'
-import CardTitle from '@/components/CardTitle.astro'
-import CardEyebrow from '@/components/CardEyebrow.astro'
-import CardDescription from '@/components/CardDescription.astro'
-import CardCta from '@/components/CardCta.astro'
+import PanelHeader from '@/components/PanelHeader.astro'
+import SectionLabel from '@/components/SectionLabel.astro'
+import PostList from '@/components/PostList.astro'
 import StructuredData from '@/components/StructuredData.astro'
-import { formatDate } from '@/lib/formatDate'
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://jethromay.com'
 
 const articles = (await getCollection('articles')).sort(
-  (a, b) =>
-    new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
 )
+
+// Group by year, newest first, keeping one running number across groups.
+const years: { year: string; start: number; items: typeof articles }[] = []
+articles.forEach((article, i) => {
+  const year = article.data.date.slice(0, 4)
+  const group = years.at(-1)
+  if (group && group.year === year) group.items.push(article)
+  else years.push({ year, start: i + 1, items: [article] })
+})
 
 const title = 'Articles - Jethro May'
 const description =
@@ -46,43 +50,23 @@ const description =
       },
     }}
   />
-  <SimpleLayout
+  <PanelHeader
+    slot="panel"
+    eyebrow="Articles"
     title="Sometimes, I write blog posts about things I find interesting."
     intro="I don't publish them frequently, but when I do, I post them here."
-  >
-    <div
-      class="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40"
-    >
-      <div class="flex max-w-3xl flex-col space-y-16">
-        {
-          articles.map((article) => (
-            <article class="md:grid md:grid-cols-4 md:items-baseline">
-              <Card class="md:col-span-3">
-                <CardTitle href={`/articles/${article.id}`}>
-                  {article.data.title}
-                </CardTitle>
-                <CardEyebrow
-                  as="time"
-                  dateTime={article.data.date}
-                  class="md:hidden"
-                  decorate
-                >
-                  {formatDate(article.data.date)}
-                </CardEyebrow>
-                <CardDescription>{article.data.description}</CardDescription>
-                <CardCta>Read article</CardCta>
-              </Card>
-              <CardEyebrow
-                as="time"
-                dateTime={article.data.date}
-                class="mt-1 hidden md:block"
-              >
-                {formatDate(article.data.date)}
-              </CardEyebrow>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </SimpleLayout>
+  />
+
+  <div class="flex flex-col gap-6 lg:gap-16">
+    {
+      years.map((group) => (
+        <section>
+          <SectionLabel class="mt-4 mb-2 lg:mt-0 lg:mb-3">
+            {group.year}
+          </SectionLabel>
+          <PostList articles={group.items} start={group.start} />
+        </section>
+      ))
+    }
+  </div>
 </RootLayout>

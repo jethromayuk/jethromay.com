@@ -2,7 +2,6 @@
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
-import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import rehypePrism from '@mapbox/rehype-prism'
 import remarkGfm from 'remark-gfm'
@@ -23,11 +22,15 @@ export default defineConfig({
       remarkPlugins: [remarkGfm],
       rehypePlugins: [rehypePrism],
     }),
-    react(),
     sitemap({
       filter: (page) => !page.includes('/rss.xml') && !page.includes('/llms.txt'),
     }),
   ],
+  // One small stylesheet for the whole site: inlining it saves the only
+  // render-blocking request on every page.
+  build: {
+    inlineStylesheets: 'always',
+  },
   vite: {
     plugins: [tailwindcss()],
   },

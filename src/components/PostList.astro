@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { formatDate } from '@/lib/formatDate'
+
+interface Props {
+  articles: CollectionEntry<'articles'>[]
+  // Number shown beside the first article; lets grouped lists keep counting.
+  start?: number
+}
+
+const { articles, start = 1 } = Astro.props
+---
+
+<ol class="border-ink border-b-2">
+  {
+    articles.map((article, i) => (
+      <li class="post border-ink flex items-start gap-3 border-t-2 py-[22px] lg:gap-5 lg:py-7">
+        <span
+          aria-hidden="true"
+          class="post-num w-14 flex-none font-sans text-[40px] leading-[0.9] font-extrabold tracking-[-0.04em] tabular-nums lg:w-[104px] lg:text-[80px] lg:leading-[0.85]"
+        >
+          {String(start + i).padStart(2, '0')}
+        </span>
+        <article class="flex min-w-0 flex-col gap-2 lg:gap-2.5">
+          <h3 class="order-2 font-sans text-[22px] leading-[1.25] font-bold tracking-[-0.015em] lg:text-[30px] lg:leading-[1.2] lg:tracking-[-0.02em]">
+            <a href={`/articles/${article.id}`} class="post-link text-ink">
+              {article.data.title}
+            </a>
+          </h3>
+          <time
+            datetime={article.data.date}
+            class="label text-muted order-1 text-xs lg:text-[13px]"
+          >
+            {formatDate(article.data.date)}
+          </time>
+          <p class="text-muted order-3 font-serif text-[17px] leading-[1.55] lg:text-lg lg:leading-[1.6]">
+            {article.data.description}
+          </p>
+        </article>
+      </li>
+    ))
+  }
+</ol>
