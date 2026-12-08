@@ -6,9 +6,8 @@
 // widget's own scripts (including Cloudflare Turnstile) stay inside the frame.
 // Keep it that way - no client: directive, no wrapper script.
 //
-// The widget renders in its own light theme and does not follow this site's
-// dark/light toggle, so the surrounding panel carries the theming and the
-// frame sits on an explicit white surface in both modes.
+// The widget renders in its own light theme, so the frame sits on an explicit
+// white surface to separate it from the page background.
 interface Props {
   class?: string
   // Pass false for either when the caller supplies its own framing copy.
@@ -33,13 +32,14 @@ const {
 } = Astro.props as Props
 
 const shell =
-  variant === 'panel'
-    ? 'rounded-2xl border border-zinc-100 p-4 sm:p-6 dark:border-zinc-700/40'
-    : ''
+  variant === 'panel' ? 'border-2 border-ink bg-white p-4 sm:p-6' : ''
 
 // In a panel the frame is centred in a much wider box. In a column it sits
 // under its own heading, so it aligns left instead.
 const frameAlign = variant === 'panel' ? 'sm:mx-auto' : 'sm:mx-0'
+
+// Bare frames sit straight on the page, so they draw their own edge.
+const frameBorder = variant === 'bare' ? 'sm:border-2 sm:border-ink' : ''
 
 // With no heading or description above it, the frame is the first thing in the
 // box and carries no top margin.
@@ -49,23 +49,23 @@ const frameSpacing = heading || description ? 'mt-6' : ''
 <div class={`not-prose ${shell} ${extra}`}>
   {
     heading && (
-      <Heading class="text-base font-semibold text-zinc-800 dark:text-zinc-100">
-        {heading}
-      </Heading>
+      <Heading class="text-ink font-sans text-lg font-bold">{heading}</Heading>
     )
   }
   {
     description && (
-      <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+      <p class="text-muted mt-2 font-serif text-base">{description}</p>
     )
   }
-  {/*
+  {
+    /*
     The widget's Cloudflare Turnstile box will not render below 300px, so the
     frame keeps that floor, bleeds into the panel padding on small screens to
     win back the width, and scrolls rather than clipping if it still runs out.
-  */}
+  */
+  }
   <div
-    class={`${frameSpacing} -mx-4 max-w-[420px] overflow-x-auto rounded-none bg-white sm:rounded-xl dark:ring-white/10 ${frameAlign}`}
+    class={`${frameSpacing} -mx-4 max-w-[420px] overflow-x-auto bg-white ${frameBorder} ${frameAlign}`}
   >
     <iframe
       src={WIDGET_SRC}

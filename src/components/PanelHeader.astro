@@ -1,0 +1,41 @@
+---
+// The headline block inside the teal panel. Anything passed in the default
+// slot (a photo, a back link) sits above the eyebrow.
+interface Props {
+  title: string
+  eyebrow?: string
+  eyebrowDateTime?: string
+  intro?: string
+  size?: 'home' | 'page'
+}
+
+const { title, eyebrow, eyebrowDateTime, intro, size = 'page' } = Astro.props
+
+const titleClass =
+  size === 'home'
+    ? 'text-[40px] leading-[1.05] tracking-[-0.035em] lg:text-[clamp(44px,4.8vw,68px)] lg:leading-none'
+    : 'text-[30px] leading-[1.12] tracking-[-0.025em] text-balance lg:text-[clamp(36px,3.6vw,50px)] lg:leading-[1.05] lg:tracking-[-0.03em]'
+---
+
+<slot />
+{
+  eyebrow &&
+    (eyebrowDateTime ? (
+      <time
+        datetime={eyebrowDateTime}
+        class="label text-amber text-xs lg:text-[13px]"
+      >
+        {eyebrow}
+      </time>
+    ) : (
+      <p class="label text-amber text-xs lg:text-[13px]">{eyebrow}</p>
+    ))
+}
+<h1 class={`m-0 font-sans font-bold ${titleClass}`}>{title}</h1>
+{
+  intro && (
+    <p class="font-serif text-lg leading-[1.55] text-pretty lg:text-[21px]">
+      {intro}
+    </p>
+  )
+}

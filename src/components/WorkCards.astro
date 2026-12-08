@@ -1,0 +1,39 @@
+---
+const roles = [
+  {
+    company: 'FINN Partners UK',
+    title: 'Partner and Head of Development',
+    start: '2020',
+    end: null,
+  },
+  {
+    company: 'PlusNarrative',
+    title: 'Web Developer',
+    start: '2019',
+    end: '2020',
+  },
+]
+---
+
+<ol class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
+  {
+    roles.map((role, i) => (
+      <li
+        class={
+          i === 0
+            ? 'bg-panel text-panel-ink flex flex-col gap-1.5 p-6'
+            : 'border-ink flex flex-col gap-1.5 border-2 p-[22px]'
+        }
+      >
+        <span class={`label text-xs ${i === 0 ? 'text-amber' : 'text-muted'}`}>
+          <time datetime={role.start}>{role.start}</time> to{' '}
+          {role.end ? <time datetime={role.end}>{role.end}</time> : 'present'}
+        </span>
+        <span class="font-sans text-[23px] leading-[1.25] font-bold">
+          {role.company}
+        </span>
+        <span class="font-serif text-[17px]">{role.title}</span>
+      </li>
+    ))
+  }
+</ol>

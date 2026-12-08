@@ -3,18 +3,28 @@ import { getCollection, render, type CollectionEntry } from 'astro:content'
 import ArticleLayout from '@/layouts/ArticleLayout.astro'
 
 export async function getStaticPaths() {
-  const articles = await getCollection('articles')
-  return articles.map((article) => ({
+  const articles = (await getCollection('articles')).sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  )
+  const link = (a?: CollectionEntry<'articles'>) =>
+    a ? { id: a.id, title: a.data.title } : undefined
+  return articles.map((article, i) => ({
     params: { slug: article.id },
-    props: { article },
+    props: {
+      article,
+      newer: link(articles[i - 1]),
+      older: link(articles[i + 1]),
+    },
   }))
 }
 
 interface Props {
   article: CollectionEntry<'articles'>
+  newer?: { id: string; title: string }
+  older?: { id: string; title: string }
 }
 
-const { article } = Astro.props
+const { article, newer, older } = Astro.props
 const { Content } = await render(article)
 ---
 
@@ -24,6 +34,8 @@ const { Content } = await render(article)
   date={article.data.date}
   updated={article.data.updated}
   slug={article.id}
+  newer={newer}
+  older={older}
 >
   <Content />
 </ArticleLayout>

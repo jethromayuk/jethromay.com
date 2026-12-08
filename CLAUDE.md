@@ -15,13 +15,13 @@ bun run lint     # Run astro check (TypeScript + Astro diagnostics)
 
 Personal portfolio/blog built with **Astro 6** (static output), **TypeScript** (strict mode via `astro/tsconfigs/strict`), **Tailwind CSS 4** (via `@tailwindcss/vite`), and **MDX** for blog articles.
 
-The site ships zero JavaScript by default — only the header (mobile nav + theme toggle + scroll-driven avatar) hydrates as a React island via `client:load`.
+The site ships zero JavaScript. Every page uses a split layout: a sticky teal side panel (logo, page intro, nav, social links) beside the content. Below `lg` the panel becomes a compact top header and the social links move to a footer. The React integration is still installed but no component uses it.
 
 **Key directories:**
 - `src/pages/` — Astro pages and routes. `articles/[...slug].astro` is the dynamic article route.
 - `src/content/articles/` — MDX article source files (managed by Astro Content Collections, schema in `src/content.config.ts`)
-- `src/layouts/` — `RootLayout.astro` (global wrapper, head, theme-init script) and `ArticleLayout.astro` (article wrapper)
-- `src/components/` — Mostly `.astro` (static); `Header.tsx` is the one React island. Icons under `src/components/icons/` are `.astro`.
+- `src/layouts/` — `RootLayout.astro` (head, side panel, nav, footer; pages fill its `panel` slot via `PanelHeader`) and `ArticleLayout.astro` (article wrapper)
+- `src/components/` — All `.astro` (static): `PanelHeader`, `PostList`, `WorkCards`, `SectionLabel`, `SocialLinks`, `AuditWidget`, `Prose`, `StructuredData`.
 - `src/lib/` — Small utilities (`formatDate.ts`)
 - `src/images/` — Static images imported into components
 - `src/styles/` — `tailwind.css` (entry) + `prism.css` (syntax highlighting theme)
@@ -52,8 +52,9 @@ RSS feed is generated at `src/pages/rss.xml.js` via `@astrojs/rss`; sitemap is t
 ## Styling
 
 - Tailwind CSS 4 via the Vite plugin. Config still in `tailwind.config.js` (referenced from `src/styles/tailwind.css` via `@config`).
-- Dark mode uses the `class` strategy, toggled via `localStorage` by the inline `modeScript` in `RootLayout.astro` (runs synchronously in `<head>` to prevent FOUC).
-- Custom typography colors use CSS variables (`--tw-prose-*`) defined in `tailwind.config.js` — primary accent is teal, greys are zinc.
+- Light theme only (no dark mode). Palette and system font stacks are `@theme` tokens in `src/styles/tailwind.css` (`panel`, `paper`, `ink`, `muted`, `amber`, `mark`, `rule`; `font-sans`, `font-serif`, `font-mono`). No webfonts.
+- Shared component classes (`.label`, `.panel-link`, `.post-link`, `.ink-link`) live in the `@layer components` block of `tailwind.css`.
+- Article typography colours use CSS variables (`--tw-prose-*`) in `tailwind.config.js`, set to the same palette.
 - Prism syntax highlighting colours are pinned to sRGB hex inside `pre[class*='language-']` in `prism.css` to keep code blocks visually stable across Tailwind palette updates (oklch vs hex).
 - Prettier sorts Tailwind classes (`prettier-plugin-tailwindcss`); Astro files via `prettier-plugin-astro`.
 - Code style: single quotes, no semicolons.
