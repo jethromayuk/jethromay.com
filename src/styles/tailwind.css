@@ -1,7 +1,18 @@
-@import './prism.css' layer(base);
-@import 'tailwindcss';
+@import "./prism.css" layer(base);
+@import "tailwindcss";
 
 @config '../../tailwind.config.js';
+
+/*
+  The side panel only pins itself when the window is tall enough to show it
+  whole. In a shorter window it scrolls with the page instead, so it never
+  needs a scrollbar of its own.
+*/
+@custom-variant tall {
+  @media (min-width: 64rem) and (min-height: 700px) {
+    @slot;
+  }
+}
 
 /*
   Palette and type for the split-panel design. Colours are plain hex so they
@@ -21,12 +32,12 @@
   --color-num: #c9d3cf;
 
   --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
   --font-serif:
-    Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+    Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --font-mono:
-    ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 /*
@@ -43,9 +54,13 @@
     border-color: var(--color-gray-200, currentcolor);
   }
 
+  /* Ink on the light side, amber on teal: both clear 3:1 against their ground. */
   :focus-visible {
-    outline: 2px solid var(--color-amber-deep);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+  .bg-panel :focus-visible {
+    outline-color: var(--color-amber);
   }
 }
 
@@ -63,13 +78,14 @@
     text-decoration: none;
     border-bottom: 1px solid var(--color-panel-muted);
   }
+  .panel-link[aria-current] {
+    color: var(--color-amber);
+    border-bottom: 2px solid var(--color-amber);
+  }
   .panel-link:hover {
     background: var(--color-panel-ink);
     color: var(--color-panel);
     border-bottom-color: var(--color-panel-ink);
-  }
-  .panel-link[aria-current] {
-    border-bottom: 2px solid var(--color-amber);
   }
 
   /* Article titles in lists: a marker highlight sweeps in on hover. */

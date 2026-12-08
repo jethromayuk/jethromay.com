@@ -4,6 +4,7 @@ import StructuredData from '@/components/StructuredData.astro'
 import PanelHeader from '@/components/PanelHeader.astro'
 import SectionLabel from '@/components/SectionLabel.astro'
 import WorkCards from '@/components/WorkCards.astro'
+import { Image } from 'astro:assets'
 import portraitImage from '@/images/portrait.jpg'
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://jethromay.com'
@@ -44,12 +45,17 @@ const description =
     eyebrow="About"
     title="I'm Jethro May. I live in London, where I build the future."
   >
-    <img
-      src={portraitImage.src}
-      width={portraitImage.width}
-      height={portraitImage.height}
+    <Image
+      src={portraitImage}
       alt="Jethro May"
-      class="bg-panel-muted aspect-[4/5] w-40 object-cover lg:w-[220px]"
+      width={320}
+      height={400}
+      fit="cover"
+      widths={[160, 220, 320]}
+      sizes="(min-width: 1024px) 220px, 160px"
+      format="webp"
+      loading="eager"
+      class="bg-panel-muted aspect-[4/5] w-40 object-cover self-start lg:h-[clamp(110px,calc(100vh-610px),275px)] lg:w-auto"
     />
   </PanelHeader>
 

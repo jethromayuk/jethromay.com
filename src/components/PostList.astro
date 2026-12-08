@@ -14,10 +14,10 @@ const { articles, start = 1 } = Astro.props
 <ol class="border-ink border-b-2">
   {
     articles.map((article, i) => (
-      <li class="post border-ink flex items-start gap-4 border-t-2 py-[22px] lg:gap-7 lg:py-7">
+      <li class="post border-ink flex items-start gap-3 border-t-2 py-[22px] lg:gap-5 lg:py-7">
         <span
           aria-hidden="true"
-          class="post-num w-12 flex-none font-sans text-[40px] leading-[0.9] font-extrabold tracking-[-0.04em] lg:w-[92px] lg:text-[80px] lg:leading-[0.85]"
+          class="post-num w-14 flex-none font-sans text-[40px] leading-[0.9] font-extrabold tracking-[-0.04em] tabular-nums lg:w-[104px] lg:text-[80px] lg:leading-[0.85]"
         >
           {String(start + i).padStart(2, '0')}
         </span>

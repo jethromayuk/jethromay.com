@@ -75,26 +75,31 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     <div class="min-h-screen lg:flex">
       {
         /*
-        On large screens this is the sticky side panel. Below lg it becomes a
-        compact header: logo and nav in one row, then the page's intro. The
-        social links move to the footer so they don't push content down.
+        On large screens this is the side panel, pinned when the window is tall
+        enough to show it whole (the `tall` variant in tailwind.css). Below lg it becomes a
+        compact header. The logo and nav share the top row at every width, so
+        the nav stays in one place and in view however long a page's intro is.
+        On the narrowest phones the nav drops to its own row under the logo.
+        Below lg the social links move to the footer.
       */
       }
       <aside
-        class="bg-panel text-panel-ink lg:sticky lg:top-0 lg:h-screen lg:w-[36%] lg:max-w-[540px] lg:min-w-[400px] lg:flex-none lg:overflow-y-auto"
+        class="bg-panel text-panel-ink tall:sticky tall:top-0 tall:h-screen tall:overflow-y-auto lg:w-[36%] lg:max-w-[540px] lg:min-w-[400px] lg:flex-none"
       >
         <div
-          class="flex flex-col gap-6 px-5 pt-2 pb-9 sm:px-8 lg:min-h-full lg:justify-between lg:gap-12 lg:px-[clamp(24px,4vw,56px)] lg:pt-10 lg:pb-12"
+          class="flex flex-col gap-6 px-5 pt-2 pb-9 sm:px-8 lg:min-h-screen lg:justify-between lg:gap-12 lg:px-[clamp(24px,4vw,56px)] lg:pt-8 lg:pb-12"
         >
           <div class="flex flex-col gap-6 lg:gap-10">
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-x-3">
               <a
                 href="/"
                 class="text-panel-ink py-2.5 font-sans text-xl font-extrabold no-underline lg:text-[22px]"
                 aria-label="Jethro May, home">JM</a
               >
-              <nav aria-label="Main" class="lg:hidden">
-                <ul class="label flex flex-wrap justify-end gap-x-3.5 text-xs">
+              <nav aria-label="Main">
+                <ul
+                  class="label flex flex-wrap gap-x-3.5 text-xs max-[339px]:gap-x-2.5 max-[339px]:text-[12px] max-[339px]:tracking-[0.04em]"
+                >
                   {
                     nav.map((item) => (
                       <li>
@@ -117,24 +122,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
             <div class="flex flex-col gap-4 lg:gap-8">
               <slot name="panel" />
             </div>
-
-            <nav aria-label="Main" class="hidden lg:block">
-              <ul class="label flex flex-col items-start gap-1.5 text-sm">
-                {
-                  nav.map((item) => (
-                    <li>
-                      <a
-                        href={item.href}
-                        class="panel-link inline-block px-0.5 py-2"
-                        aria-current={isCurrent(item.href) ? 'page' : undefined}
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </nav>
           </div>
 
           <div class="hidden lg:block">
@@ -148,7 +135,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
           id="main-content"
           class="flex-1 px-5 pt-3 pb-12 sm:px-8 lg:px-[clamp(24px,5vw,80px)] lg:pt-10 lg:pb-16"
         >
-          <slot />
+          {/* Caps line length on wide screens; no effect at 1280. */}
+          <div class="max-w-[820px]">
+            <slot />
+          </div>
         </main>
         <footer
           class="bg-panel text-panel-ink px-5 pt-6 pb-9 sm:px-8 lg:hidden"

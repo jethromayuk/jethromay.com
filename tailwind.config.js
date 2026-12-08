@@ -98,6 +98,12 @@ module.exports = {
             marginBottom: theme('spacing.7'),
           },
 
+          // Lead paragraph
+          '> p:first-child': {
+            fontSize: '1.2em',
+            lineHeight: '1.5',
+          },
+
           // Headings
           'h2, h3': {
             color: 'var(--tw-prose-headings)',
