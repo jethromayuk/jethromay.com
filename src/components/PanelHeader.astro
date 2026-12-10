@@ -11,9 +11,14 @@ interface Props {
 
 const { title, eyebrow, eyebrowDateTime, intro, size = 'page' } = Astro.props
 
+const introClass =
+  size === 'home'
+    ? 'text-lg leading-[1.5] lg:text-[19px]'
+    : 'text-lg leading-[1.55] lg:text-[21px]'
+
 const titleClass =
   size === 'home'
-    ? 'text-[40px] leading-[1.05] tracking-[-0.035em] lg:text-[clamp(44px,4.8vw,68px)] lg:leading-none'
+    ? 'text-[40px] leading-[1.05] tracking-[-0.035em] lg:text-[clamp(40px,4vw,60px)] lg:leading-none'
     : 'text-[30px] leading-[1.12] tracking-[-0.025em] text-balance lg:text-[clamp(36px,3.6vw,50px)] lg:leading-[1.05] lg:tracking-[-0.03em]'
 ---
 
@@ -34,7 +39,7 @@ const titleClass =
 <h1 class={`m-0 font-sans font-bold ${titleClass}`}>{title}</h1>
 {
   intro && (
-    <p class="font-serif text-lg leading-[1.55] text-pretty lg:text-[21px]">
+    <p class={`font-serif text-pretty ${introClass}`}>
       {intro}
     </p>
   )
