@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import RootLayout from '@/layouts/RootLayout.astro'
 import PanelHeader from '@/components/PanelHeader.astro'
+import PanelPhoto from '@/components/PanelPhoto.astro'
 import SectionLabel from '@/components/SectionLabel.astro'
 import PostList from '@/components/PostList.astro'
 import WorkCards from '@/components/WorkCards.astro'
@@ -18,7 +19,7 @@ const articles = allArticles
 
 const title = 'Jethro May - Head of Development at FINN Partners, London'
 const description =
-  'Jethro May, Head of Development at FINN Partners in London. Writing on engineering leadership, AI-first development, and high-performing dev teams.'
+  'Jethro May, Head of Development at FINN Partners in London. I write about engineering leadership and AI-first development.'
 ---
 
 <RootLayout
@@ -61,8 +62,10 @@ const description =
     slot="panel"
     size="home"
     title="Hey, I'm Jethro."
-    intro="I'm a technology leader building AI-first development teams at FINN Partners in London."
-  />
+    intro="I'm Head of Development at FINN Partners in London. I lead a globally distributed development team and the move to AI-first development."
+  >
+    <PanelPhoto variant="home" />
+  </PanelHeader>
 
   <div class="flex flex-col gap-10 lg:gap-14">
     <section aria-labelledby="latest">

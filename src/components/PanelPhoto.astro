@@ -1,0 +1,30 @@
+---
+// The square portrait at the top of the teal panel. On desktop its height
+// follows the window so the panel never overflows; each page tunes the offset
+// to the height of the rest of its panel content.
+import { Image } from 'astro:assets'
+import portraitImage from '@/images/portrait.jpg'
+
+interface Props {
+  variant?: 'page' | 'home'
+}
+
+const { variant = 'page' } = Astro.props
+
+const heightClass = {
+  page: 'lg:h-[clamp(120px,calc(100vh-630px),300px)]',
+  home: 'lg:h-[clamp(120px,calc(100vh-660px),300px)]',
+}[variant]
+---
+
+<Image
+  src={portraitImage}
+  alt="Jethro May"
+  width={400}
+  height={400}
+  widths={[200, 300, 400]}
+  sizes="(min-width: 1024px) 300px, 200px"
+  format="webp"
+  loading="eager"
+  class={`bg-panel-muted aspect-square w-[200px] self-start object-cover lg:w-auto ${heightClass}`}
+/>

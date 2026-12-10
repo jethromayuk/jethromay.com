@@ -2,16 +2,15 @@
 import RootLayout from '@/layouts/RootLayout.astro'
 import StructuredData from '@/components/StructuredData.astro'
 import PanelHeader from '@/components/PanelHeader.astro'
+import PanelPhoto from '@/components/PanelPhoto.astro'
 import SectionLabel from '@/components/SectionLabel.astro'
 import WorkCards from '@/components/WorkCards.astro'
-import { Image } from 'astro:assets'
-import portraitImage from '@/images/portrait.jpg'
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://jethromay.com'
 
 const title = 'About Jethro May, Head of Development at FINN Partners'
 const description =
-  'Technology leader and Head of Development at FINN Partners, leading global development teams from London and building AI-first engineering workflows across the agency.'
+  'Head of Development at FINN Partners in London. I lead a globally distributed development team and the move to AI-first development.'
 ---
 
 <RootLayout
@@ -45,17 +44,7 @@ const description =
     eyebrow="About"
     title="I'm Jethro May, Head of Development at FINN Partners."
   >
-    <Image
-      src={portraitImage}
-      alt="Jethro May"
-      width={400}
-      height={400}
-      widths={[200, 300, 400]}
-      sizes="(min-width: 1024px) 300px, 200px"
-      format="webp"
-      loading="eager"
-      class="bg-panel-muted aspect-square w-[200px] self-start object-cover lg:h-[clamp(120px,calc(100vh-630px),300px)] lg:w-auto"
-    />
+    <PanelPhoto />
   </PanelHeader>
 
   <div class="flex flex-col gap-10 pt-5 lg:gap-14 lg:pt-4">
