@@ -7,6 +7,7 @@ import SectionLabel from '@/components/SectionLabel.astro'
 import PostList from '@/components/PostList.astro'
 import WorkCards from '@/components/WorkCards.astro'
 import StructuredData from '@/components/StructuredData.astro'
+import { panelIntro } from '@/lib/site'
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://jethromay.com'
 
@@ -62,7 +63,7 @@ const description =
     slot="panel"
     size="home"
     title="Hey, I'm Jethro."
-    intro="I'm Head of Development at FINN Partners in London. I lead a globally distributed development team and the move to AI-first development."
+    intro={panelIntro}
   >
     <PanelPhoto variant="home" />
   </PanelHeader>

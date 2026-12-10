@@ -5,6 +5,7 @@ import PanelHeader from '@/components/PanelHeader.astro'
 import PanelPhoto from '@/components/PanelPhoto.astro'
 import SectionLabel from '@/components/SectionLabel.astro'
 import WorkCards from '@/components/WorkCards.astro'
+import { panelIntro } from '@/lib/site'
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://jethromay.com'
 
@@ -41,10 +42,11 @@ const description =
   />
   <PanelHeader
     slot="panel"
-    eyebrow="About"
-    title="I'm Jethro May, Head of Development at FINN Partners."
+    size="home"
+    title="About me."
+    intro={panelIntro}
   >
-    <PanelPhoto />
+    <PanelPhoto variant="home" />
   </PanelHeader>
 
   <div class="flex flex-col gap-10 pt-5 lg:gap-14 lg:pt-4">
@@ -52,14 +54,14 @@ const description =
       class="flex max-w-[680px] flex-col gap-5 font-serif text-lg leading-[1.65] lg:gap-[22px] lg:text-xl lg:leading-[1.7]"
     >
       <p class="text-xl leading-[1.5] lg:text-2xl">
-        I'm Head of Development at <a
+        <a
           href="https://finnpartners.com"
           target="_blank"
           rel="noopener noreferrer"
           class="ink-link">FINN Partners<span class="sr-only"> (opens in a new tab)</span></a
-        >, an agency with offices around the world. I lead a globally
-        distributed development team from London, on projects that range from
-        quick internal tools to large client platforms.
+        > is an agency with offices around the world. I work from London with
+        developers in several countries, on projects that range from quick
+        internal tools to large client platforms.
       </p>
       <p>
         I advise clients on technical decisions and turn their requirements into
