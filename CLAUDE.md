@@ -25,6 +25,7 @@ The site ships zero JavaScript and has no UI framework installed. Every page use
 - `src/lib/` — Small utilities (`formatDate.ts`)
 - `src/images/` — Static images imported into components
 - `src/styles/` — `tailwind.css` (entry) + `prism.css` (syntax highlighting theme)
+- `public/og/` — generated share images (git-ignored), written by `scripts/generate-og.mjs` before every build
 - `public/_redirects` + `public/_headers` — Cloudflare Pages redirect/header rules
 
 **Path alias:** `@/*` maps to `src/*`
