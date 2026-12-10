@@ -1,0 +1,86 @@
+---
+author: Jethro May
+date: '2026-12-10'
+title: How I Roll Out Claude Code to a Development Team
+description: "How I approach bringing Claude Code to a development team: start with yourself, pilot first, keep human review, set data rules and expect uneven adoption."
+hook: |
+  Rolling out Claude Code to a team starts with using it yourself every day.
+
+  Pilot before you mandate, keep human review, and write the rules about client code and data down early.
+
+  Adoption will be uneven, so measure outcomes over usage.
+tags:
+  - AI
+  - engineering
+  - leadership
+---
+
+I use Claude Code every day, and I'm leading the move to AI-first development at [FINN Partners](https://finnpartners.com). That means I spend a fair amount of time thinking about how a tool like this fits a whole team, which is a different problem from how it fits one developer.
+
+A lot of the advice on adopting AI coding tools is written for individuals. Install it, try a prompt, see what happens. That works for one person. For a team you also have to decide who goes first, what the rules are, how review changes and what you count as success.
+
+This is the approach I follow and what I would tell another engineering lead who is about to start. I've written about my own daily use separately in [What I Actually Use AI For Day-to-Day](/articles/what-i-actually-use-ai-for-day-to-day).
+
+## Start with yourself
+
+Before you ask a team to change how they work, use the tool for real work for long enough to have opinions. I mean your own tickets and your own codebase.
+
+Claude Code is a terminal tool that reads your project, edits files and runs commands. You only learn where it is reliable and where it needs watching by using it on messy, ordinary tasks. If you've never had it get something confidently wrong, you aren't ready to coach anyone else.
+
+It also changes the conversation. When the person asking the team to try something already uses it daily and can say where it went badly, the request lands differently from a message that arrives from someone who read a headline.
+
+## Pilot before you mandate
+
+I'd pick a small group of willing people and a few real projects, and let them find the rough edges first. Volunteers are more useful than conscripts at this stage because they tell you the truth about what is annoying.
+
+Keep the pilot honest. Ask what saved time, what created rework and where people stopped trusting the output. What the pilot learns shapes the guidance everyone else gets, so the rollout starts from experience in your own codebases.
+
+A mandate on day one tends to produce compliance without understanding. People open the tool because they were told to, hit an early bad result and quietly stop.
+
+## What rules should a team set for Claude Code?
+
+Write the rules down early, and keep them short enough that people read them. The ones I would settle before wider use are these.
+
+First, what can and cannot go into the tool. Client code and client data need an explicit position, agreed with whoever owns your contracts and security. Developers should not have to guess, and they should not have to decide it alone at 6pm on a deadline.
+
+Second, who is accountable for the output. The developer who commits the change owns it, whoever or whatever wrote it.
+
+Third, what the tool is allowed to do on a machine. Claude Code has permission settings that let you allow, ask about or deny specific actions, such as running certain commands or reading certain files, and a project can commit a shared settings file so everyone starts from the same rules. Organisations can also set managed settings that individuals cannot override. Hooks let you run your own checks before or after the tool acts. Use these to turn a written rule into something enforced, where that makes sense.
+
+## Keep human review
+
+Faster code only helps if it is still correct. Code written with an AI tool goes through the same review as everything else, and I'd say so plainly to the team.
+
+If anything, reviewers need more care, because generated code usually looks tidy. It can be well formatted, well named and wrong for the context. The question in review stays the same: does this solve the actual business problem, and would I be comfortable maintaining it?
+
+I also like a first automated pass on pull requests so a human reads something that has already been checked for obvious issues.
+
+## Teach by sharing real workflows
+
+Training sessions about prompts have a short shelf life. What spreads is seeing a colleague do something useful on a task you also have.
+
+Give people places to show their work: a short demo in a team meeting, a channel for what worked and what didn't, a pairing session where one person drives Claude Code and the other watches. Failures are worth sharing as much as wins, because they teach people where to be sceptical.
+
+Claude Code also reads a project instruction file, CLAUDE.md, which you can keep in version control so the whole team shares it. It is a good place to put build commands, coding standards and the conventions people would otherwise explain over and over. Writing it forces the team to agree on how the codebase should be worked on, and that is useful whether or not an AI ever reads it.
+
+## Expect uneven adoption
+
+Some people will take to it within a day. Others will be sceptical, and some of that scepticism is earned. A few will worry about their jobs, and junior developers in particular ask me about that.
+
+I'd treat all three groups as reasonable. Keep the tone as an invitation: here is a tool, here is what it is good at, here is where you still have to think. The judgement about tradeoffs and about when something is technically correct but wrong for the context stays with the developer. Say that out loud, because people who feel safe are more willing to experiment.
+
+Don't expect everyone to use it the same way either. Different projects and different people get value from different tasks, and a rollout that insists on one pattern will fit nobody well.
+
+## Measure outcomes over usage
+
+It's tempting to count logins, prompts or lines generated. Those numbers say how much the tool is being used and very little about whether the work is better.
+
+I'd look at outcomes instead: whether delivery is steadier, whether review is catching the right things, whether developers are spending their time on decisions and less on boilerplate, and what the team itself says in retrospectives. Ask people directly. They know where the tool helps and where it creates cleanup.
+
+Be ready to change the guidance. The tools move quickly, and rules that suit today may be too tight or too loose in a few months.
+
+## Where to begin
+
+If you are about to start, use it yourself this week, choose a small pilot, write the data rule before anything else and keep review as it is. The rest follows from what the pilot teaches you.
+
+I built [AuditZap](/projects) solo in my own time, so I know the individual side of this as well as the team side. If you're working through the same questions, feel free to reach out on [LinkedIn](https://www.linkedin.com/in/jethromay/).
