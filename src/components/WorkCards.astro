@@ -15,7 +15,7 @@ const roles = [
 ]
 ---
 
-<ol class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
+<ol role="list" class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
   {
     roles.map((role, i) => (
       <li
@@ -29,9 +29,11 @@ const roles = [
           <time datetime={role.start}>{role.start}</time> to{' '}
           {role.end ? <time datetime={role.end}>{role.end}</time> : 'present'}
         </span>
+        <span class="sr-only">, </span>
         <span class="font-sans text-[23px] leading-[1.25] font-bold">
           {role.company}
         </span>
+        <span class="sr-only">, </span>
         <span class="font-serif text-[17px]">{role.title}</span>
       </li>
     ))

@@ -8,22 +8,27 @@ const links = [
 ---
 
 <div class="flex flex-col gap-3.5">
-  <ul class="label flex flex-wrap gap-x-5 text-xs lg:text-[13px]">
-    {
-      links.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            target={link.href.startsWith('/') ? undefined : '_blank'}
-            rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}
-            class="panel-link inline-block px-0.5 py-3 lg:py-2"
-          >
-            {link.label}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <nav aria-label="Social">
+    <ul role="list" class="label flex flex-wrap gap-x-5 text-xs lg:text-[13px]">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.href.startsWith('/') ? undefined : '_blank'}
+              rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}
+              class="panel-link inline-block px-0.5 py-3 lg:py-2"
+            >
+              {link.label}
+              {link.href.startsWith('/') ? null : (
+                <span class="sr-only"> (opens in a new tab)</span>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
   <p class="text-panel-muted font-sans text-[13px]">
     &copy; {new Date().getFullYear()} Jethro May. All rights reserved.
   </p>

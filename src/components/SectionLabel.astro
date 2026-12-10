@@ -1,11 +1,14 @@
 ---
 interface Props {
   class?: string
+  as?: 'h2' | 'h3' | 'h4'
 }
 
-const { class: extra = 'mb-3' } = Astro.props
+const { class: extra = 'mb-3', as: Heading = 'h2' } = Astro.props
 ---
 
-<h2 class={`label text-xs font-semibold text-muted lg:text-[13px] ${extra}`}>
+<Heading
+  class={`label text-xs font-semibold text-muted lg:text-[13px] ${extra}`}
+>
   <slot />
-</h2>
+</Heading>

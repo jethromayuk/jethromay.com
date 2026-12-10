@@ -109,6 +109,9 @@
     color: var(--color-num);
     transition: color 0.2s ease;
   }
+  .post-num::before {
+    content: attr(data-num);
+  }
   .post:hover .post-num {
     color: var(--color-amber-deep);
   }
