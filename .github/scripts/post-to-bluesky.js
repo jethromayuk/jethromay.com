@@ -83,10 +83,26 @@ async function createSession() {
   return res.json()
 }
 
-async function uploadThumb(accessJwt, title, description) {
-  const ogUrl = `${process.env.SITE_URL}/og.png`
-  const imageRes = await fetch(ogUrl)
-  if (!imageRes.ok) return null
+// The article's share image only exists once the site has deployed, which
+// takes a minute or two after the push that triggers this workflow. Wait for
+// it, and fail the run if it never appears: a post without its card is worse
+// than a late post.
+async function fetchShareImage(articleUrl) {
+  const slug = articleUrl.split('/').pop()
+  const ogUrl = `${process.env.SITE_URL}/og/${slug}.png`
+  const attempts = 30
+  for (let i = 1; i <= attempts; i++) {
+    const res = await fetch(ogUrl, { cache: 'no-store' })
+    const type = res.headers.get('content-type') ?? ''
+    if (res.ok && type.startsWith('image/png')) return res
+    console.log(`Share image not ready (${res.status}), attempt ${i} of ${attempts}`)
+    await new Promise((resolve) => setTimeout(resolve, 10000))
+  }
+  throw new Error(`Share image never appeared: ${ogUrl}`)
+}
+
+async function uploadThumb(accessJwt, articleUrl) {
+  const imageRes = await fetchShareImage(articleUrl)
   const imageBuffer = await imageRes.arrayBuffer()
   const res = await fetch('https://bsky.social/xrpc/com.atproto.repo.uploadBlob', {
     method: 'POST',
@@ -96,7 +112,7 @@ async function uploadThumb(accessJwt, title, description) {
     },
     body: imageBuffer,
   })
-  if (!res.ok) return null
+  if (!res.ok) throw new Error(`Image upload error: ${await res.text()}`)
   const { blob } = await res.json()
   return blob
 }
@@ -131,6 +147,8 @@ function buildReplyText({ url, tags }) {
 }
 
 async function post(accessJwt, did, { title, description, hook, url, tags }) {
+  // Upload the card image first, so a failure here leaves nothing half posted.
+  const thumb = await uploadThumb(accessJwt, url)
   const encoder = new TextEncoder()
 
   const nativeText = buildNativeText({ title, description, hook })
@@ -182,7 +200,7 @@ async function post(accessJwt, did, { title, description, hook, url, tags }) {
         uri: url,
         title,
         description: description ?? '',
-        ...(await uploadThumb(accessJwt, title, description).then((thumb) => (thumb ? { thumb } : {}))),
+        thumb,
       },
     },
     createdAt: new Date().toISOString(),
