@@ -29,7 +29,9 @@ const nav = [
 ]
 
 const path = Astro.url.pathname.replace(/\/$/, '')
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
+// `page` on an exact match, `true` on a section ancestor (an article under Articles).
+const current = (href: string) =>
+  path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined
 ---
 
 <!doctype html>
@@ -74,7 +76,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   <body class="bg-paper text-ink font-serif">
     <a
       href="#main-content"
-      class="label focus:bg-paper focus:text-ink sr-only text-sm focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2"
+      class="label focus:bg-paper focus:text-ink focus:outline-amber sr-only text-sm focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2"
     >
       Skip to content
     </a>
@@ -90,21 +92,22 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
         Below lg the social links move to the footer.
       */
       }
-      <aside
+      <div
         class="bg-panel text-panel-ink tall:sticky tall:top-0 tall:h-screen tall:overflow-y-auto lg:w-[36%] lg:max-w-[540px] lg:min-w-[400px] lg:flex-none"
       >
         <div
           class="flex flex-col gap-6 px-5 pt-2 pb-9 sm:px-8 lg:min-h-screen lg:justify-between lg:gap-12 lg:px-[clamp(24px,4vw,56px)] lg:pt-8 lg:pb-12"
         >
-          <div class="flex flex-col gap-6 lg:gap-10">
+          <header class="flex flex-col gap-6 lg:gap-10">
             <div class="flex flex-wrap items-center justify-between gap-x-3">
               <a
                 href="/"
                 class="text-panel-ink py-2.5 font-sans text-xl font-extrabold no-underline lg:text-[22px]"
-                aria-label="Jethro May, home">JM</a
+                aria-label="JM, Jethro May, home">JM</a
               >
               <nav aria-label="Main">
                 <ul
+                  role="list"
                   class="label flex flex-wrap gap-x-3.5 text-xs max-[339px]:gap-x-2.5 max-[339px]:text-[12px] max-[339px]:tracking-[0.04em]"
                 >
                   {
@@ -113,9 +116,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
                         <a
                           href={item.href}
                           class="panel-link inline-block py-3"
-                          aria-current={
-                            isCurrent(item.href) ? 'page' : undefined
-                          }
+                          aria-current={current(item.href)}
                         >
                           {item.label}
                         </a>
@@ -129,18 +130,19 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
             <div class="flex flex-col gap-4 lg:gap-8">
               <slot name="panel" />
             </div>
-          </div>
+          </header>
 
-          <div class="hidden lg:block">
+          <footer class="hidden lg:block">
             <SocialLinks />
-          </div>
+          </footer>
         </div>
-      </aside>
+      </div>
 
       <div class="flex min-w-0 flex-1 flex-col">
         <main
           id="main-content"
-          class="flex-1 px-5 pt-3 pb-12 sm:px-8 lg:px-[clamp(24px,5vw,80px)] lg:pt-10 lg:pb-16"
+          tabindex="-1"
+          class="flex-1 focus:outline-none px-5 pt-3 pb-12 sm:px-8 lg:px-[clamp(24px,5vw,80px)] lg:pt-10 lg:pb-16"
         >
           {/* Caps line length on wide screens; no effect at 1280. */}
           <div class="max-w-[820px]">

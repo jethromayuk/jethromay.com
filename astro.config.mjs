@@ -34,6 +34,40 @@ const lastmodFor = (url) => {
   return articleDates[path.replace('/articles/', '')]
 }
 
+/**
+ * Makes every code block a named, focusable region. A `pre` that scrolls
+ * sideways cannot be reached from the keyboard in WebKit otherwise. Regions
+ * are landmarks and must be told apart, so a page with several blocks numbers
+ * them ("Code example 2 of 3").
+ * @returns {(tree: import('hast').Root) => void}
+ */
+const rehypeFocusableCode = () => {
+  /**
+   * @param {import('hast').Root | import('hast').RootContent} node
+   * @param {import('hast').Element[]} found
+   */
+  const collect = (node, found) => {
+    if (node.type === 'element' && node.tagName === 'pre') found.push(node)
+    if ('children' in node) node.children.forEach((c) => collect(c, found))
+  }
+  return (tree) => {
+    /** @type {import('hast').Element[]} */
+    const blocks = []
+    collect(tree, blocks)
+    blocks.forEach((node, i) => {
+      node.properties = {
+        ...node.properties,
+        tabIndex: 0,
+        role: 'region',
+        ariaLabel:
+          blocks.length > 1
+            ? `Code example ${i + 1} of ${blocks.length}`
+            : 'Code example',
+      }
+    })
+  }
+}
+
 export default defineConfig({
   site: SITE,
   output: 'static',
@@ -47,7 +81,7 @@ export default defineConfig({
   integrations: [
     mdx({
       remarkPlugins: [remarkGfm],
-      rehypePlugins: [rehypePrism],
+      rehypePlugins: [rehypePrism, rehypeFocusableCode],
     }),
     sitemap({
       filter: (page) => !page.includes('/rss.xml') && !page.includes('/llms.txt'),

@@ -72,7 +72,7 @@ const description =
           )}
           <article class="border-ink flex flex-col gap-4 border-y-2 py-6 lg:gap-[18px] lg:py-8">
             <div class="flex flex-col gap-1.5 lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-6">
-              <h2 class="font-sans text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em] lg:text-[40px]">
+              <h3 class="font-sans text-[34px] leading-[1.1] font-extrabold tracking-[-0.035em] lg:text-[40px]">
                 <a
                   href={project.link.href}
                   target="_blank"
@@ -80,8 +80,9 @@ const description =
                   class="post-link text-ink"
                 >
                   {project.name}
+                  <span class="sr-only"> (opens in a new tab)</span>
                 </a>
-              </h2>
+              </h3>
               {project.launched && (
                 <time
                   datetime={project.launched.dateTime}
@@ -95,8 +96,9 @@ const description =
               {project.description}
             </p>
             <ul
+              role="list"
               aria-label="Built with"
-              class="label flex flex-wrap gap-2 text-[11px] lg:text-xs"
+              class="label flex flex-wrap gap-2 text-xs"
             >
               {project.tech.map((t) => (
                 <li class="border-ink border-[1.5px] px-2.5 py-1.5">{t}</li>
@@ -110,6 +112,7 @@ const description =
                 class="bg-panel text-panel-ink hover:bg-ink px-5 py-3.5 text-center no-underline"
               >
                 Visit {project.link.label}
+                <span class="sr-only"> (opens in a new tab)</span>
               </a>
               <a
                 href="/articles/i-built-and-launched-auditzap"
@@ -121,7 +124,7 @@ const description =
           </article>
           {project.widget && (
             <div class="mt-10 flex flex-col gap-3 lg:mt-14">
-              <SectionLabel class="mb-0">Try it</SectionLabel>
+              <SectionLabel as="h4" class="mb-0">Try it</SectionLabel>
               {project.widgetNote && (
                 <p class="text-muted max-w-[34em] font-serif text-[17px] leading-[1.6] lg:text-lg">
                   {project.widgetNote}
